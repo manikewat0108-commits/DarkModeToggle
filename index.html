@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dark Mode Toggle</title>
+
+  <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient background orbs for atmosphere -->
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+
+  <main class="card">
+    <!-- Sun / Moon icon that morphs with the theme -->
+    <div class="icon-wrap" aria-hidden="true">
+      <div class="icon-sun">☀️</div>
+      <div class="icon-moon">🌙</div>
+    </div>
+
+    <h1 class="headline">Theme Studio</h1>
+    <p class="sub">Toggle between light and dark — your preference is saved automatically.</p>
+
+    <!-- Toggle switch -->
+    <label class="toggle-label" for="themeToggle" aria-label="Toggle dark mode">
+      <input type="checkbox" id="themeToggle" role="switch" />
+      <span class="track">
+        <span class="thumb">
+          <!-- Thumb inner ring for polish -->
+          <span class="thumb-ring"></span>
+        </span>
+      </span>
+      <span class="toggle-text"></span>
+    </label>
+
+    <!-- Status badge -->
+    <div class="badge" id="statusBadge">Light Mode</div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

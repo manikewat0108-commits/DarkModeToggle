@@ -1,0 +1,280 @@
+/* ============================================================
+   style.css — Dark Mode Toggle App
+   Theme tokens live on :root (light) and body.dark (dark).
+   All transitions are driven by CSS custom properties so a
+   single class swap on <body> flips the entire palette.
+   ============================================================ */
+
+/* ── 1. THEME TOKENS ─────────────────────────────────────── */
+:root {
+  /* Light palette */
+  --bg:          #f0ede8;
+  --bg-card:     #faf8f5;
+  --text-primary:#1a1714;
+  --text-muted:  #7a756e;
+  --accent:      #d4622a;        /* warm terra-cotta */
+  --accent-soft: #f5e6dd;
+  --border:      rgba(0,0,0,0.08);
+  --shadow:      0 24px 64px rgba(0,0,0,0.10);
+  --track-off:   #d9d4cc;
+  --thumb-bg:    #ffffff;
+  --orb-a:       rgba(212,98,42,0.18);
+  --orb-b:       rgba(255,200,120,0.14);
+  --badge-bg:    #f5e6dd;
+  --badge-text:  #a03c10;
+
+  /* Shared */
+  --radius-card: 28px;
+  --radius-pill: 999px;
+  --duration:    0.45s;
+  --ease:        cubic-bezier(0.4,0,0.2,1);
+}
+
+body.dark {
+  /* Dark palette */
+  --bg:          #111010;
+  --bg-card:     #1c1b1a;
+  --text-primary:#f0ede8;
+  --text-muted:  #8a8580;
+  --accent:      #e8845a;        /* lighter terra-cotta for dark bg */
+  --accent-soft: rgba(232,132,90,0.15);
+  --border:      rgba(255,255,255,0.07);
+  --shadow:      0 24px 64px rgba(0,0,0,0.55);
+  --track-off:   #333230;
+  --orb-a:       rgba(232,132,90,0.12);
+  --orb-b:       rgba(80,60,40,0.20);
+  --badge-bg:    rgba(232,132,90,0.14);
+  --badge-text:  #e8845a;
+}
+
+
+/* ── 2. RESET & BASE ──────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  overflow: hidden;
+
+  /* All color transitions driven by the token swap */
+  transition:
+    background-color var(--duration) var(--ease),
+    color           var(--duration) var(--ease);
+}
+
+
+/* ── 3. AMBIENT ORBS (background atmosphere) ──────────────── */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  transition: background var(--duration) var(--ease), opacity var(--duration) var(--ease);
+  z-index: 0;
+}
+.orb-1 {
+  width: 420px; height: 420px;
+  background: var(--orb-a);
+  top: -120px; right: -80px;
+}
+.orb-2 {
+  width: 320px; height: 320px;
+  background: var(--orb-b);
+  bottom: -80px; left: -60px;
+}
+
+
+/* ── 4. CARD ──────────────────────────────────────────────── */
+.card {
+  position: relative;
+  z-index: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  padding: clamp(2rem, 6vw, 3.5rem) clamp(2rem, 7vw, 4rem);
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  text-align: center;
+
+  transition:
+    background-color var(--duration) var(--ease),
+    border-color     var(--duration) var(--ease),
+    box-shadow       var(--duration) var(--ease);
+
+  /* Subtle entrance animation */
+  animation: cardIn 0.6s var(--ease) both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+
+/* ── 5. ICON (sun ↔ moon morph) ──────────────────────────── */
+.icon-wrap {
+  position: relative;
+  width: 56px; height: 56px;
+  margin-bottom: 0.4rem;
+}
+.icon-sun,
+.icon-moon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.6rem;
+  line-height: 1;
+  transition: opacity var(--duration) var(--ease),
+              transform var(--duration) var(--ease);
+}
+/* Light: sun visible, moon hidden */
+.icon-sun  { opacity: 1; transform: scale(1) rotate(0deg); }
+.icon-moon { opacity: 0; transform: scale(0.6) rotate(-30deg); }
+
+/* Dark: moon visible, sun hidden */
+body.dark .icon-sun  { opacity: 0; transform: scale(0.6) rotate(30deg); }
+body.dark .icon-moon { opacity: 1; transform: scale(1) rotate(0deg); }
+
+
+/* ── 6. TYPOGRAPHY ────────────────────────────────────────── */
+.headline {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1.1;
+  transition: color var(--duration) var(--ease);
+}
+
+.sub {
+  font-size: 0.93rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 28ch;
+  transition: color var(--duration) var(--ease);
+}
+
+
+/* ── 7. TOGGLE SWITCH ─────────────────────────────────────── */
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  margin-top: 0.4rem;
+  user-select: none;
+}
+
+/* Hide native checkbox visually (keep accessible) */
+.toggle-label input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0; height: 0;
+}
+
+/* Track (pill background) */
+.track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 72px;
+  height: 38px;
+  background: var(--track-off);
+  border-radius: var(--radius-pill);
+  transition: background var(--duration) var(--ease);
+}
+
+/* When checked → accent color track */
+.toggle-label input:checked ~ .track {
+  background: var(--accent);
+}
+
+/* Thumb (sliding circle) */
+.thumb {
+  position: absolute;
+  left: 4px;
+  width: 30px; height: 30px;
+  background: var(--thumb-bg);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+/* Slide thumb to the right when checked */
+.toggle-label input:checked ~ .track .thumb {
+  transform: translateX(34px);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.28);
+}
+
+/* Inner decorative ring */
+.thumb-ring {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 2.5px solid var(--track-off);
+  transition: border-color var(--duration) var(--ease);
+}
+.toggle-label input:checked ~ .track .thumb .thumb-ring {
+  border-color: var(--accent);
+}
+
+/* Focus ring for keyboard accessibility */
+.toggle-label input:focus-visible ~ .track {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Toggle label text */
+.toggle-text {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  min-width: 80px;
+  text-align: left;
+  transition: color var(--duration) var(--ease);
+}
+
+
+/* ── 8. STATUS BADGE ──────────────────────────────────────── */
+.badge {
+  margin-top: 0.4rem;
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition:
+    background var(--duration) var(--ease),
+    color       var(--duration) var(--ease);
+}
+
+
+/* ── 9. RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .card { padding: 2rem 1.5rem; }
+  .orb  { display: none; }  /* remove orbs on tiny screens for perf */
+}
